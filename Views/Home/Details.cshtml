@@ -1,0 +1,36 @@
+@model schoolEvents.Models.viewPostMenu;
+<style>
+    .post-details-img img,
+    .blog_details .feature-img img,
+    .single-post img.detail-thumb {
+        width: 100%;
+        max-height: 460px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+    }
+</style>
+<main>
+    <!-- About US Start -->
+    <div class="about-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Trending Tittle -->
+                    <div class="about-right mb-90">
+                        <div class="about-img">
+                            <img src="@Html.DisplayFor(Model => Model.Images)" alt="">
+                        </div>
+                        <div class="section-tittle mb-30 pt-30">
+                            <h3>@Html.DisplayFor(Model => Model.Title)</h3>
+                        </div>
+                        <div class="about-prea">
+                            <p class="about-pera1 mb-25">
+                                @Html.Raw(Model.Contents)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>

@@ -1,0 +1,82 @@
+@using schoolEvents.Models;
+@using schoolEvents.Utilities;
+@model IList<viewPostMenu>
+<style>
+    .recent-articles .single-recent {
+        position: relative !important;
+        background: #fff;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .recent-articles .what-img {
+        width: 100%;
+        height: 160px;
+        overflow: hidden;
+    }
+
+    .recent-articles .what-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .recent-articles .single-recent .what-cap {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        padding: 12px 10px !important;
+        background: #fff !important;
+    }
+
+    .recent-articles .what-cap h4 {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+</style>
+<div class="recent-articles pt-80 pb-80">
+    <div class="container">
+        <div class="recent-wrapper">
+            <!-- section Tittle -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-tittle mb-30">
+                        <h3>Tin nổi bật</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="row">
+                        <!-- Single -->
+                        @{
+                            var mostPopular = Model.Take(4).ToList();
+                            foreach (var m in mostPopular)
+                            {
+                                string url = Functions.TitleSlugGeneration("post", m.Title, m.PostID);
+                                <div class="col-lg-3 col-md-6 col-sm-12 mb-30">
+                                    <div class="single-recent">
+                                        <div class="what-img">
+                                            <img src="@m.Images" alt="" />
+                                        </div>
+                                        <div class="what-cap">
+                                            <h4>
+                                                <a href="/@url">@m.Title</a>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
