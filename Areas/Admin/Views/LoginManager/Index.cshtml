@@ -1,0 +1,221 @@
+@using schoolEvents.Utilities
+@model IEnumerable<schoolEvents.Areas.Admin.Models.AdminUser>
+
+@{
+    ViewData["Title"] = "QL Đăng nhập & Phân quyền";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>QL Đăng nhập &amp; Phân quyền</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-area="Admin" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                </li>
+                <li class="breadcrumb-item active">QL Đăng nhập &amp; Phân quyền</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section">
+        <!-- 1. Thống kê nhanh theo Role và Trạng thái -->
+        <div class="row mb-3">
+            <div class="col-md-3 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Tổng tài khoản</h6>
+                        <h4 class="fw-bold mb-0">@(Model?.Count() ?? 0)</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Quản trị viên (Admin)</h6>
+                        <h4 class="fw-bold text-danger mb-0">@(Model?.Count(x => x.Role == "Admin") ?? 0)</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Người dùng (Users)</h6>
+                        <h4 class="fw-bold text-primary mb-0">@(Model?.Count(x => x.Role != "Admin") ?? 0)</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Đang bị khóa</h6>
+                        <h4 class="fw-bold text-warning mb-0">@(Model?.Count(x => x.IsActive != true) ?? 0)</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Bảng chi tiết quản lý tài khoản & phân quyền -->
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 mb-3 gap-2">
+                    <div>
+                        <h5 class="card-title p-0 m-0">Danh sách tài khoản hệ thống</h5>
+                        <small class="text-muted">Tài khoản đang đăng nhập: <strong>@Functions._UserName</strong>
+                            (@Functions._Role)</small>
+                        </div>
+                        <a asp-area="Admin" asp-controller="Register" asp-action="Index" class="btn btn-primary btn-sm">
+                            <i class="bi bi-person-plus me-1"></i> Thêm tài khoản mới
+                        </a>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Functions._Message))
+                    {
+                        <div class="alert alert-info alert-dismissible fade show py-2 small" role="alert">
+                            @Functions._Message
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle datatable">
+                            <thead class="table-light text-center">
+                                <tr>
+                                    <th style="width: 60px;">ID</th>
+                                    <th>Tên đăng nhập</th>
+                                    <th>Email</th>
+                                    <th style="width: 130px;">Vai trò</th>
+                                    <th style="width: 145px;">Trạng thái</th>
+                                    <th style="width: 310px;">Phân quyền &amp; Quản lý</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model)
+                                    {
+                                        bool isCurrentUser = item.UserID == Functions._UserID;
+
+                                        <tr>
+                                            <td class="text-center fw-semibold">@item.UserID</td>
+                                            <td>
+                                                <span class="fw-semibold">@item.UserName</span>
+                                                @if (isCurrentUser)
+                                                {
+                                                    <span class="badge bg-info text-dark ms-1">Bạn</span>
+                                                }
+                                            </td>
+                                            <td>@(string.IsNullOrEmpty(item.Email) ? "—" : item.Email)</td>
+                                            <td class="text-center">
+                                                @if (item.Role == "Admin")
+                                                {
+                                                    <span class="badge bg-danger">Admin</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">Users</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                @if (item.IsActive == true)
+                                                {
+                                                    <span class="badge bg-success">Hoạt động</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark">Đang khóa</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <!-- Form đổi quyền Admin / Users -->
+                                                <form asp-area="Admin" asp-controller="LoginManager" asp-action="UpdateRole"
+                                                      method="post" class="d-inline-flex align-items-center gap-1">
+                                                    <input type="hidden" name="userId" value="@item.UserID" />
+                                                    <select name="role" class="form-select form-select-sm" style="width: 95px;"
+                                                            disabled="@isCurrentUser">
+                                                        <option value="Users" selected="@(item.Role != "Admin")">Users</option>
+                                                        <option value="Admin" selected="@(item.Role == "Admin")">Admin</option>
+                                                    </select>
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary"
+                                                            title="Lưu phân quyền" disabled="@isCurrentUser">
+                                                        Lưu
+                                                    </button>
+                                                </form>
+
+                                                <!-- Nút khóa / mở khóa tài khoản (IsActive) -->
+                                                <form asp-area="Admin" asp-controller="LoginManager" asp-action="ToggleActive"
+                                                      method="post" class="d-inline ms-1">
+                                                    <input type="hidden" name="userId" value="@item.UserID" />
+                                                    @if (item.IsActive == true)
+                                                    {
+                                                        <button type="submit" class="btn btn-sm btn-outline-warning"
+                                                                title="Khóa tài khoản" disabled="@isCurrentUser">
+                                                            <i class="bi bi-lock"></i>
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="submit" class="btn btn-sm btn-outline-success"
+                                                                title="Mở khóa tài khoản">
+                                                            <i class="bi bi-unlock"></i>
+                                                        </button>
+                                                    }
+                                                </form>
+
+                                                <!-- Nút mở modal đặt lại mật khẩu -->
+                                                <button type="button" class="btn btn-sm btn-outline-secondary ms-1"
+                                                        title="Đặt lại mật khẩu" data-bs-toggle="modal"
+                                                        data-bs-target="#resetPwdModal-@item.UserID">
+                                                    <i class="bi bi-key"></i>
+                                                </button>
+
+                                                <!-- Modal đặt lại mật khẩu cho từng tài khoản -->
+                                                <div class="modal fade text-start" id="resetPwdModal-@item.UserID" tabindex="-1"
+                                                     aria-hidden="true">
+                                                    <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                            <form asp-area="Admin" asp-controller="LoginManager"
+                                                                  asp-action="ResetPassword" method="post">
+                                                                <div class="modal-header">
+                                                                    <h5 class="modal-title">Đặt lại mật khẩu: @item.UserName</h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                                            aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <input type="hidden" name="userId" value="@item.UserID" />
+                                                                    <div class="mb-2">
+                                                                        <label class="form-label">Mật khẩu mới</label>
+                                                                        <input type="password" name="newPassword"
+                                                                               class="form-control" placeholder="Nhập mật khẩu mới"
+                                                                               required />
+                                                                    </div>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary btn-sm"
+                                                                            data-bs-dismiss="modal">Hủy</button>
+                                                                    <button type="submit" class="btn btn-primary btn-sm">Cập nhật
+                                                                        mật khẩu</button>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                            else
+                                    {
+                                        <tr>
+                                            <td colspan="6" class="text-center text-muted py-4">Chưa có tài khoản nào trong bảng
+                                                AdminUser.</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>

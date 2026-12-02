@@ -1,8 +1,11 @@
-@model schoolEvents.Models.viewPostMenu;
+@using schoolEvents.Utilities
+@model schoolEvents.Models.viewPostMenu
+
 <style>
     .post-details-img img,
     .blog_details .feature-img img,
-    .single-post img.detail-thumb {
+    .single-post img.detail-thumb,
+    .about-img img {
         width: 100%;
         max-height: 460px;
         object-fit: cover;
@@ -10,6 +13,7 @@
         display: block;
     }
 </style>
+
 <main>
     <!-- About US Start -->
     <div class="about-area">
@@ -19,7 +23,7 @@
                     <!-- Trending Tittle -->
                     <div class="about-right mb-90">
                         <div class="about-img">
-                            <img src="@Html.DisplayFor(Model => Model.Images)" alt="">
+                            <img src="@Html.DisplayFor(Model => Model.Images)" alt="" class="detail-thumb">
                         </div>
                         <div class="section-tittle mb-30 pt-30">
                             <h3>@Html.DisplayFor(Model => Model.Title)</h3>
@@ -31,6 +35,85 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Cột phải theo góc nhìn người dùng: Đăng ký sự kiện & Điểm danh -->
+                <div class="col-lg-4 mb-90">
+                    <!-- 1. Đăng ký sự kiện -->
+                    <div class="p-4 mb-4 border rounded bg-light">
+                        <h5 class="mb-2">Đăng ký sự kiện</h5>
+
+                        @if (Functions.IsLogin())
+                        {
+                            <p class="small text-muted mb-3">
+                                Tài khoản: <strong>@Functions._UserName</strong>
+                            </p>
+
+                            <div class="mb-3">
+                                <span class="badge bg-secondary">Trạng thái: Chưa đăng ký / Đã đăng ký</span>
+                            </div>
+
+                            <form method="post" asp-area="" asp-controller="EventRegistration" asp-action="Register"
+                                  asp-route-postId="@Model.PostID" class="mb-2">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    Đăng ký tham gia sự kiện
+                                </button>
+                            </form>
+
+                            <form method="post" asp-area="" asp-controller="EventRegistration" asp-action="Cancel"
+                                  asp-route-postId="@Model.PostID">
+                                <button type="submit" class="btn btn-outline-danger btn-sm w-100">
+                                    Hủy đăng ký
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <p class="small text-muted mb-3">
+                                Bạn cần đăng nhập để đăng ký tham gia và thực hiện điểm danh sự kiện.
+                            </p>
+                            <a asp-area="Admin" asp-controller="Login" asp-action="Index" class="btn btn-primary w-100">
+                                Đăng nhập ngay
+                            </a>
+                        }
+
+                        @if (!string.IsNullOrEmpty(Functions._Message))
+                        {
+                            <div class="alert alert-info py-2 px-3 small mt-3 mb-0">
+                                @Functions._Message
+                            </div>
+                        }
+                    </div>
+
+                    <!-- 2. Điểm danh sự kiện -->
+                    <div class="p-4 border rounded bg-light">
+                        <h5 class="mb-2">Điểm danh</h5>
+                        <p class="small text-muted mb-3">
+                            Xác nhận tham gia sự kiện để ghi nhận lượt điểm danh của bạn.
+                        </p>
+
+                        @if (Functions.IsLogin())
+                        {
+                            <div class="mb-3">
+                                <span class="badge bg-warning text-dark">Điểm danh: Chưa điểm danh</span>
+                                @* Khi đã điểm danh có thể đổi thành: <span class="badge bg-success">Đã điểm danh</span> *@
+                            </div>
+
+                            <form method="post" asp-area="" asp-controller="Attendance" asp-action="CheckIn"
+                                  asp-route-postId="@Model.PostID">
+                                <button type="submit" class="btn btn-success w-100">
+                                    Điểm danh ngay
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <p class="small text-muted mb-0">
+                                Đăng nhập để xem trạng thái và điểm danh sự kiện.
+                            </p>
+                        }
+                    </div>
+                </div>
             </div>
         </div>
-    </main>
+    </div>
+</main>

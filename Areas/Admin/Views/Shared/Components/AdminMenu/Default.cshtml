@@ -1,23 +1,26 @@
 @using schoolEvents.Areas.Admin.Models
 @model IList<AdminMenu>
+
 <aside id="sidebar" class="sidebar">
-
     <ul class="sidebar-nav" id="sidebar-nav">
-
         @foreach (var menu in Model.Where(m => m.ItemLevel == 1).OrderBy(m => m.ItemOrder))
         {
             var pID = menu.AdminMenuID;
             var sMenu = Model.Where(s => s.ParentLevel == pID).OrderBy(s => s.ItemOrder).ToList();
-    
+            bool hasChildren = sMenu != null && sMenu.Count > 0;
+            string targetId = (menu.IdName ?? menu.ItemTarget ?? $"menu-{pID}").TrimStart('#');
+
             <li class="nav-item">
-                <a class="nav-link collapsed" data-bs-target="#@menu.ItemTarget" data-bs-toggle="collapse" href="#">
-                    <i class="@menu.Icon"></i><span>@menu.ItemName</span>
-                </a>
-        
-                @if (sMenu != null && sMenu.Count > 0)
+                @if (hasChildren)
                 {
-                    <ul id="@menu.IdName" class="nav-content collapse" data-bs-parent="#sidebar-nav">
-                        @foreach (var smn in sMenu)
+                    <a class="nav-link collapsed" data-bs-target="#@targetId" data-bs-toggle="collapse" href="#">
+                        <i class="@menu.Icon"></i>
+                        <span>@menu.ItemName</span>
+                        <i class="bi bi-chevron-down ms-auto"></i>
+                    </a>
+
+                    <ul id="@targetId" class="nav-content collapse" data-bs-parent="#sidebar-nav">
+                        @foreach (var smn in sMenu!)
                         {
                             <li>
                                 <a href="/Admin/@smn.ControllerName/@smn.ActionName">
@@ -27,8 +30,14 @@
                         }
                     </ul>
                 }
+                else
+                {
+                    <a class="nav-link collapsed" href="/Admin/@menu.ControllerName/@menu.ActionName">
+                        <i class="@menu.Icon"></i>
+                        <span>@menu.ItemName</span>
+                    </a>
+                }
             </li>
         }
     </ul>
-
 </aside>
