@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("schoolEvents")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7cf9e99f7e2ca065d053ecffa6ab86c6ea7a674d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2bf1c7cd70d3cf9b2657aa489753c17fd1a30859")]
 [assembly: System.Reflection.AssemblyProductAttribute("schoolEvents")]
 [assembly: System.Reflection.AssemblyTitleAttribute("schoolEvents")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
