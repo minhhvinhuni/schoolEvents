@@ -7,11 +7,11 @@ using schoolEvents.Utilities;
 namespace schoolEvents.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    public class NotificationController : Controller
+    public class NotificationManagerController : Controller
     {
         private readonly DataContext _context;
 
-        public NotificationController(DataContext context)
+        public NotificationManagerController(DataContext context)
         {
             _context = context;
         }

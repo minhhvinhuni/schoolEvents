@@ -3,22 +3,24 @@
     Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
 }
 
-<div class="pagetitle">
-    <h1>Xóa thông báo</h1>
-</div>
-
-<section class="section">
-    <div class="card">
-        <div class="card-body pt-3">
-            <p>Bạn có chắc muốn xóa thông báo: <strong>@Model.Title</strong>?</p>
-            <p class="text-muted">@Model.Contents</p>
-
-            <form asp-area="Admin" asp-controller="NotificationManager" asp-action="Delete"
-                  asp-route-id="@Model.NotificationID" method="post">
-                <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
-                <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Index"
-                   class="btn btn-secondary">Hủy</a>
-            </form>
-        </div>
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Xóa thông báo</h1>
     </div>
-</section>
+
+    <section class="section">
+        <div class="card">
+            <div class="card-body pt-3">
+                <p>Bạn có chắc muốn xóa thông báo: <strong>@Model.Title</strong>?</p>
+                <p class="text-muted">@Model.Contents</p>
+
+                <form asp-area="Admin" asp-controller="NotificationManager" asp-action="Delete"
+                      asp-route-id="@Model.NotificationID" method="post">
+                    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+                    <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Index"
+                       class="btn btn-secondary">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>

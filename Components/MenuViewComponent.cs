@@ -20,6 +20,13 @@ namespace schoolEvents.Components
             var listOfMenu = (from m in _context.Menus
                               where (m.IsActive == true) && (m.Position == 1)
                               select m).ToList();
+
+            // Đếm thông báo mới (ID lớn hơn mốc đã xem lưu trong cookie)
+            long lastSeen = 0;
+            long.TryParse(Request.Cookies["LastSeenNotiID"], out lastSeen);
+            ViewData["NewNotiCount"] = _context.tblNotifications
+                .Count(n => n.IsActive == true && n.NotificationID > lastSeen);
+
             return await Task.FromResult((IViewComponentResult)View("Default", listOfMenu));
         }
     }

@@ -1,13 +1,34 @@
 @model IList<tblMenu>
+@{
+    int newNoti = ViewData["NewNotiCount"] is int c ? c : 0;
+}
 
 <ul>
     @foreach (var menu in Model.Where(m => m.Levels == 1).OrderBy(m => m.MenuOrder))
     {
         var pID = menu.MenuID;
         var sMenu = Model.Where(s => s.ParentID == pID).OrderBy(s => s.MenuOrder).ToList();
+        bool isNoti = string.Equals(menu.ControllerName, "Notification", StringComparison.OrdinalIgnoreCase);
+        bool hasLink = !string.IsNullOrEmpty(menu.ControllerName) && !string.IsNullOrEmpty(menu.ActionName);
+
         if (sMenu.Count == 0)
         {
-            <li><a href="#">@menu.MenuName</a></li>
+            <li>
+                @if (hasLink)
+                {
+                    <a asp-area="" asp-controller="@menu.ControllerName" asp-action="@menu.ActionName">
+                        @menu.MenuName
+                        @if (isNoti && newNoti > 0)
+                        {
+                            <span class="badge bg-danger rounded-pill" style="font-size:11px; vertical-align:top;">@newNoti</span>
+                        }
+                    </a>
+                }
+                else
+                {
+                    <a href="#">@menu.MenuName</a>
+                }
+            </li>
         }
         else
         {
@@ -15,7 +36,14 @@
                 <ul class="sub-menu">
                     @foreach (var smn in sMenu)
                     {
-                        <li><a href="#">@smn.MenuName</a></li>
+                        if (!string.IsNullOrEmpty(smn.ControllerName) && !string.IsNullOrEmpty(smn.ActionName))
+                        {
+                            <li><a asp-area="" asp-controller="@smn.ControllerName" asp-action="@smn.ActionName">@smn.MenuName</a></li>
+                        }
+                        else
+                        {
+                            <li><a href="#">@smn.MenuName</a></li>
+                        }
                     }
                 </ul>
             </li>

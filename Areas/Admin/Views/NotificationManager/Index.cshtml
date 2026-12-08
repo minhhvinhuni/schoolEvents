@@ -4,52 +4,54 @@
     Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
 }
 
-<div class="pagetitle">
-    <h1>Quản lý thông báo</h1>
-</div>
-
-<section class="section">
-    <div class="card">
-        <div class="card-body pt-3">
-            <div class="mb-3">
-                <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Create"
-                   class="btn btn-primary btn-sm">
-                    Thêm thông báo
-                </a>
-            </div>
-
-            <table class="table table-bordered align-middle">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Tiêu đề</th>
-                        <th>Nội dung</th>
-                        <th>PostID</th>
-                        <th>Ngày tạo</th>
-                        <th>Hiển thị</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>@item.NotificationID</td>
-                            <td>@item.Title</td>
-                            <td>@item.Contents</td>
-                            <td>@item.PostID</td>
-                            <td>@item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
-                            <td>@(item.IsActive == true ? "Bật" : "Tắt")</td>
-                            <td>
-                                <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Edit"
-                                   asp-route-id="@item.NotificationID" class="btn btn-warning btn-sm">Sửa</a>
-                                <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Delete"
-                                   asp-route-id="@item.NotificationID" class="btn btn-danger btn-sm">Xóa</a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Quản lý thông báo</h1>
     </div>
-</section>
+
+    <section class="section">
+        <div class="card">
+            <div class="card-body pt-3">
+                <div class="mb-3">
+                    <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Create"
+                       class="btn btn-primary btn-sm">
+                        Thêm thông báo
+                    </a>
+                </div>
+
+                <table class="table table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tiêu đề</th>
+                            <th>Nội dung</th>
+                            <th>PostID</th>
+                            <th>Ngày tạo</th>
+                            <th>Hiển thị</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.NotificationID</td>
+                                <td>@item.Title</td>
+                                <td>@item.Contents</td>
+                                <td>@item.PostID</td>
+                                <td>@item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@(item.IsActive == true ? "Bật" : "Tắt")</td>
+                                <td>
+                                    <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Edit"
+                                       asp-route-id="@item.NotificationID" class="btn btn-warning btn-sm">Sửa</a>
+                                    <a asp-area="Admin" asp-controller="NotificationManager" asp-action="Delete"
+                                       asp-route-id="@item.NotificationID" class="btn btn-danger btn-sm">Xóa</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
