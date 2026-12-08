@@ -1,0 +1,21 @@
+HƯỚNG DẪN BỔ SUNG QUẢN LÝ SỰ KIỆN
+==================================
+
+1. Mở SQL Server Management Studio và chọn database schoolEvents.
+2. Mở file SQL_BoSung_QuanLySuKien.sql trong thư mục project, Execute để tạo hai bảng Events, EventRegistrations và cập nhật hai mục AdminMenu.
+3. Mở project bằng VS Code. Connection string trong appsettings.json đang giữ cấu hình: DESKTOP-C5O8EVD\SQL2019 / schoolEvents. Nếu máy khác, thay bằng Server Name thực tế trong SSMS.
+4. Chạy trong Terminal tại thư mục chứa schoolEvents.csproj:
+   dotnet restore
+   dotnet build
+   dotnet run
+5. Đăng nhập Admin, mở menu QL Đăng ký sự kiện để thêm/sửa/xóa sự kiện. Mở QL Danh sách tham dự để lọc người đăng ký và cập nhật trạng thái.
+
+ĐƯỜNG DẪN
+- /Admin/Events/Index
+- /Admin/EventRegistrations/Index
+
+LƯU Ý
+- SQLQuery1.sql ban đầu trong bộ project có các bảng nội dung/menu/tài khoản quản trị, chưa có bảng sự kiện và đăng ký tham dự. Vì vậy file SQL bổ sung là bước bắt buộc.
+- Danh sách tham dự sẽ trống cho đến khi có dữ liệu đăng ký được thêm vào EventRegistrations. Bản bổ sung này làm phần quản trị danh sách; chưa tạo form đăng ký công khai cho sinh viên.
+- Ảnh sự kiện nhập đường dẫn nằm trong wwwroot, ví dụ /Images/event1.jpg.
+- Không thể chạy dotnet build trong môi trường xử lý tệp hiện tại vì không có .NET SDK; hãy build trên máy có .NET 10 SDK.
