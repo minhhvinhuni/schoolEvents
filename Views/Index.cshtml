@@ -1,0 +1,202 @@
+
+@model IEnumerable<schoolEvents.Models.Event>
+
+@{
+    ViewData["Title"] = "Danh sách sự kiện";
+}
+
+<style>
+    .event-page {
+        background: #f5f8ff;
+        min-height: 75vh;
+        padding: 55px 0;
+    }
+
+    .event-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .event-heading h2 {
+        color: #1559a8;
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .event-heading p {
+        color: #718096;
+        font-size: 16px;
+    }
+
+    .event-search {
+        max-width: 850px;
+        margin: 0 auto 40px;
+    }
+
+    .event-search .form-control {
+        height: 54px;
+        border-radius: 10px 0 0 10px;
+        padding-left: 18px;
+        border: 1px solid #dce4ef;
+    }
+
+    .event-search .btn {
+        min-width: 130px;
+        border-radius: 0 10px 10px 0;
+        font-weight: 600;
+    }
+
+    .event-card {
+        height: 100%;
+        background: white;
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 22px rgba(30, 65, 110, 0.08);
+        transition: transform .25s, box-shadow .25s;
+    }
+
+    .event-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(30, 65, 110, 0.15);
+    }
+
+    .event-card-top {
+        height: 9px;
+        background: linear-gradient(90deg, #1769d2, #53a5ff);
+    }
+
+    .event-card .card-body {
+        padding: 25px;
+    }
+
+    .event-card .card-title {
+        color: #1559a8;
+        font-size: 21px;
+        font-weight: 700;
+        min-height: 52px;
+        margin-bottom: 20px;
+    }
+
+    .event-info {
+        color: #596579;
+        margin-bottom: 14px;
+        line-height: 1.6;
+    }
+
+    .event-info strong {
+        color: #263b59;
+    }
+
+    .event-card .btn {
+        width: 100%;
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 9px;
+        font-weight: 600;
+    }
+
+    .empty-events {
+        background: white;
+        padding: 40px;
+        border-radius: 14px;
+        color: #718096;
+    }
+
+    @@media (max-width: 576px) {
+        .event-page {
+            padding: 35px 0;
+        }
+
+        .event-heading h2 {
+            font-size: 27px;
+        }
+
+        .event-search .btn {
+            min-width: 95px;
+        }
+    }
+</style>
+
+<div class="event-page">
+    <div class="container">
+
+        <div class="event-heading">
+            <h2>DANH SÁCH SỰ KIỆN</h2>
+            <p>Khám phá và đăng ký tham gia những sự kiện thú vị</p>
+        </div>
+
+        <form asp-controller="Event"
+              asp-action="Index"
+              method="get"
+              class="event-search">
+
+            <div class="input-group">
+                <input type="text"
+                       name="keyword"
+                       value="@ViewBag.Keyword"
+                       class="form-control"
+                       placeholder="Tìm kiếm tên hoặc địa điểm sự kiện..." />
+
+                <button type="submit" class="btn btn-primary">
+                    TÌM KIẾM
+                </button>
+            </div>
+        </form>
+
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card event-card">
+
+                            <div class="event-card-top"></div>
+
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    @item.EventName
+                                </h5>
+
+                                <p class="event-info">
+                                    <strong>Thời gian:</strong><br />
+                                    @item.EventDate.ToString("dd/MM/yyyy HH:mm")
+                                </p>
+
+                                <p class="event-info">
+                                    <strong>Địa điểm:</strong><br />
+                                    @item.Location
+                                </p>
+
+                                <p class="event-info">
+                                    <strong>Số lượng:</strong>
+                                    @(item.MaxParticipants?.ToString() ?? "Không giới hạn")
+                                </p>
+
+                                <a asp-controller="Event"
+                                   asp-action="Details"
+                                   asp-route-id="@item.EventID"
+                                   class="btn btn-primary">
+                                    XEM CHI TIẾT
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="empty-events text-center">
+                        <h5>Hiện chưa có sự kiện nào</h5>
+                        <p class="mb-0">Vui lòng quay lại sau nhé!</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

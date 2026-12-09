@@ -1,0 +1,128 @@
+
+@model schoolEvents.Models.Event
+
+@{
+    ViewData["Title"] = "Chi tiết sự kiện";
+}
+
+<style>
+    .event-detail-page {
+        background: #f4f7fc;
+        min-height: 80vh;
+        padding: 50px 15px;
+    }
+
+    .event-detail-card {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .event-detail-top {
+        background: linear-gradient(135deg, #1769d2, #45a1ed);
+        color: white;
+        padding: 35px;
+    }
+
+    .event-detail-top span {
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .event-detail-body {
+        padding: 35px;
+    }
+
+    .event-detail-title {
+        color: #1769d2;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .event-detail-info {
+        background: #f4f8ff;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        color: #444;
+    }
+
+    .event-description {
+        line-height: 1.8;
+        color: #555;
+        margin-top: 15px;
+    }
+
+    .event-detail-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .event-detail-actions a {
+        padding: 12px 22px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-register {
+        background: #1769d2;
+        color: white;
+    }
+
+    .btn-back {
+        background: #e9edf3;
+        color: #333;
+    }
+</style>
+
+<div class="event-detail-page">
+    <div class="event-detail-card">
+
+        <div class="event-detail-top">
+            <span>THÔNG TIN SỰ KIỆN</span>
+        </div>
+
+        <div class="event-detail-body">
+            <h2 class="event-detail-title">@Model.EventName</h2>
+
+            <div class="event-detail-info">
+                <strong>Thời gian:</strong>
+                @Model.EventDate.ToString("dd/MM/yyyy HH:mm")
+            </div>
+
+            <div class="event-detail-info">
+                <strong>Địa điểm:</strong> @Model.Location
+            </div>
+
+            <div class="event-detail-info">
+                <strong>Số lượng tối đa:</strong>
+                @(Model.MaxParticipants?.ToString() ?? "Không giới hạn")
+            </div>
+
+            <hr />
+
+            <h5>Mô tả sự kiện</h5>
+            <p class="event-description">@Model.Description</p>
+
+            <div class="event-detail-actions">
+                <a asp-controller="Event" asp-action="Register"
+                   asp-route-id="@Model.EventID" class="btn-register">
+                    Đăng ký tham gia
+                </a>
+
+                <a asp-controller="Event" asp-action="Index"
+                   class="btn-back">
+                    Quay lại
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

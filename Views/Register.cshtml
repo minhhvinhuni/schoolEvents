@@ -1,0 +1,167 @@
+
+@model schoolEvents.Models.EventRegistration
+
+@{
+    ViewData["Title"] = "Đăng ký sự kiện";
+    var eventInfo = ViewBag.Event as schoolEvents.Models.Event;
+}
+
+<style>
+    .register-page {
+        background: #f4f7fc;
+        min-height: 80vh;
+        padding: 50px 15px;
+    }
+
+    .register-card {
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, #1769d2, #45a1ed);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .register-header h2 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .register-body {
+        padding: 35px;
+    }
+
+    .event-info-box {
+        background: #f0f6ff;
+        border-left: 4px solid #1769d2;
+        padding: 18px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        line-height: 2;
+        color: #444;
+    }
+
+    .register-body label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .register-body .form-control {
+        border-radius: 8px;
+        padding: 11px 13px;
+        margin-bottom: 18px;
+    }
+
+    .register-body .form-control:focus {
+        border-color: #1769d2;
+        box-shadow: 0 0 0 3px rgba(23,105,210,0.12);
+    }
+
+    .register-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .register-actions a,
+    .register-actions button {
+        padding: 11px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-register {
+        background: #1769d2;
+        color: white;
+        border: none;
+    }
+
+    .btn-register:hover {
+        background: #1054ad;
+        color: white;
+    }
+
+    .btn-back {
+        background: #e9edf3;
+        color: #333;
+    }
+
+    @@media (max-width: 576px) {
+        .register-body {
+            padding: 22px;
+        }
+
+        .register-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="register-page">
+    <div class="register-card">
+
+        <div class="register-header">
+            <h2>ĐĂNG KÝ THAM GIA SỰ KIỆN</h2>
+            <p class="mb-0 mt-2">Vui lòng điền đầy đủ thông tin bên dưới</p>
+        </div>
+
+        <div class="register-body">
+
+            @if (eventInfo != null)
+            {
+                <div class="event-info-box">
+                    <strong>Thông tin sự kiện</strong><br />
+                    <b>Sự kiện:</b> @eventInfo.EventName<br />
+                    <b>Thời gian:</b> @eventInfo.EventDate.ToString("dd/MM/yyyy HH:mm")<br />
+                    <b>Địa điểm:</b> @eventInfo.Location
+                </div>
+            }
+
+            <form asp-controller="Event" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="EventID" />
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <label>Mã sinh viên</label>
+                <input asp-for="StudentCode" class="form-control"
+                       placeholder="Nhập mã sinh viên" />
+
+                <label>Họ và tên</label>
+                <input asp-for="FullName" class="form-control"
+                       placeholder="Nhập họ và tên" />
+
+                <label>Email</label>
+                <input asp-for="Email" type="email" class="form-control"
+                       placeholder="Nhập địa chỉ email" />
+
+                <label>Số điện thoại</label>
+                <input asp-for="Phone" class="form-control"
+                       placeholder="Nhập số điện thoại" />
+
+                <div class="register-actions">
+                    <button type="submit" class="btn-register">
+                        Xác nhận đăng ký
+                    </button>
+
+                    <a asp-controller="Event" asp-action="Index"
+                       class="btn-back">
+                        Quay lại
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+```
