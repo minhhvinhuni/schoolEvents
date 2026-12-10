@@ -1,0 +1,135 @@
+@model schoolEvents.Areas.Admin.Models.AttendeeIndexViewModel
+@{
+    ViewData["Title"] = "QL Danh sách tham dự";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Quản lý danh sách tham dự</h1>
+    </div>
+
+    <section class="section">
+        <div class="row mb-3">
+            <div class="col-md-6 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Đã đăng ký</h6>
+                        <h4 class="fw-bold mb-0">@Model.CountRegistered</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Đã hủy</h6>
+                        <h4 class="fw-bold mb-0 text-secondary">@Model.CountCancelled</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body pt-3">
+                <form method="get" asp-area="Admin" asp-controller="AttendeeManager" asp-action="Index"
+                      class="row g-2 mb-3">
+                    <div class="col-md-4">
+                        <select name="postId" class="form-select">
+                            <option value="">-- Tất cả sự kiện --</option>
+                            @foreach (var e in Model.Events)
+                            {
+                                <option value="@e.Value" selected="@(Model.PostId.ToString() == e.Value)">@e.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="status" class="form-select">
+                            <option value="">-- Mọi trạng thái --</option>
+                            <option value="Registered" selected="@(Model.Status == "Registered")">Đã đăng ký</option>
+                            <option value="Attended" selected="@(Model.Status == "Attended")">Đã điểm danh</option>
+                            <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Đã hủy</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" name="keyword" value="@Model.Keyword" class="form-control"
+                               placeholder="Tên, mã sinh viên, email..." />
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary">Lọc</button>
+                    </div>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Sự kiện</th>
+                                <th>Mã SV</th>
+                                <th>Họ và tên</th>
+                                <th>Email</th>
+                                <th>Điện thoại</th>
+                                <th>Ngày đăng ký</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Rows.Any())
+                            {
+                                <tr>
+                                    <td colspan="9" class="text-center text-muted py-4">Chưa có dữ liệu.</td>
+                                </tr>
+                            }
+                            @{
+                                int stt = 0;
+                            }
+                            @foreach (var r in Model.Rows)
+                            {
+                                stt++;
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>@(r.EventTitle ?? $"(Sự kiện #{r.PostID})")</td>
+                                    <td>@r.StudentCode</td>
+                                    <td>@r.FullName</td>
+                                    <td>@r.Email</td>
+                                    <td>@r.Phone</td>
+                                    <td>@r.RegisteredAt.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        @if (r.Status == "Registered")
+                                        {
+                                            <span class="badge bg-primary">Đã đăng ký</span>
+                                        }
+                                        else if (r.Status == "Attended")
+                                        {
+                                            <span class="badge bg-success">Đã điểm danh</span>
+                                        }
+                                        else if (r.Status == "Cancelled")
+                                        {
+                                            <span class="badge bg-secondary">Đã hủy</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">@r.Status</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <form method="post" asp-area="Admin" asp-controller="AttendeeManager"
+                                              asp-action="Delete" class="d-inline"
+                                              onsubmit="return confirm('Xóa đăng ký của @r.FullName?');">
+                                            <input type="hidden" name="id" value="@r.RegistrationID" />
+                                            <input type="hidden" name="postId" value="@Model.PostId" />
+                                            <input type="hidden" name="status" value="@Model.Status" />
+                                            <input type="hidden" name="keyword" value="@Model.Keyword" />
+                                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

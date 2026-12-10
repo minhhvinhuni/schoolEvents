@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Đăng ký thành công";
+    var post = ViewBag.Post as schoolEvents.Models.viewPostMenu;
+}
+
+<main>
+    <div class="container py-5 text-center">
+        <div class="mx-auto" style="max-width:560px;">
+            <div class="mb-3" style="font-size:56px; color:#16a34a;"><i class="fas fa-check-circle"></i></div>
+            <h3 class="mb-2">Đăng ký thành công!</h3>
+            <p class="text-muted mb-4">
+                Bạn đã đăng ký tham gia sự kiện <strong>@post?.Title</strong>.
+                Thông tin của bạn đã được gửi tới ban tổ chức.
+            </p>
+            <a href="/@schoolEvents.Utilities.Functions.TitleSlugGeneration("post", post?.Title, post?.PostID ?? 0)"
+               class="btn btn-primary">Xem sự kiện</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary ms-2">Về trang
+                chủ</a>
+            </div>
+        </div>
+    </main>

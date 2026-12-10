@@ -1,0 +1,50 @@
+@model schoolEvents.Models.EventRegistration
+@{
+    ViewData["Title"] = "Đăng ký sự kiện";
+    var post = ViewBag.Post as schoolEvents.Models.viewPostMenu;
+}
+
+<main>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <h3 class="mb-1">Đăng ký tham gia sự kiện</h3>
+                <p class="text-muted mb-4">@post?.Title</p>
+
+                <form method="post" asp-area="" asp-controller="EventRegistration" asp-action="Register"
+                      class="p-4 border rounded bg-light">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <input type="hidden" asp-for="PostID" />
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="StudentCode" class="form-label"></label>
+                        <input asp-for="StudentCode" class="form-control" />
+                        <span asp-validation-for="StudentCode" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Xác nhận đăng ký</button>
+                    <a href="/@schoolEvents.Utilities.Functions.TitleSlugGeneration("post", post?.Title, post?.PostID ?? 0)"
+                       class="btn btn-outline-secondary ms-2">Quay lại</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>

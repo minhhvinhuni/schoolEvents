@@ -1,0 +1,114 @@
+@model schoolEvents.Areas.Admin.Models.AttendanceIndexViewModel
+@{
+    ViewData["Title"] = "QL Điểm danh";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Quản lý điểm danh</h1>
+    </div>
+
+    <section class="section">
+        <div class="row mb-3">
+            <div class="col-md-4 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Đã điểm danh</h6>
+                        <h4 class="fw-bold mb-0 text-success">@Model.CountAttended</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Chưa điểm danh</h6>
+                        <h4 class="fw-bold mb-0">@Model.CountNotYet</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card info-card">
+                    <div class="card-body py-3">
+                        <h6 class="card-title mb-1">Tỉ lệ tham dự</h6>
+                        <h4 class="fw-bold mb-0">@Model.Rate%</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body pt-3">
+                <form method="get" asp-area="Admin" asp-controller="AttendanceManager" asp-action="Index"
+                      class="row g-2 mb-3">
+                    <div class="col-md-5">
+                        <select name="postId" class="form-select">
+                            <option value="">-- Tất cả sự kiện --</option>
+                            @foreach (var e in Model.Events)
+                            {
+                                <option value="@e.Value" selected="@(Model.PostId.ToString() == e.Value)">@e.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" name="keyword" value="@Model.Keyword" class="form-control"
+                               placeholder="Tên, mã sinh viên, email..." />
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary">Lọc</button>
+                    </div>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Sự kiện</th>
+                                <th>Mã SV</th>
+                                <th>Họ và tên</th>
+                                <th>Email</th>
+                                <th>Giờ điểm danh</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Rows.Any())
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">Chưa có ai điểm danh.</td>
+                                </tr>
+                            }
+                            @{
+                                int stt = 0;
+                            }
+                            @foreach (var r in Model.Rows)
+                            {
+                                stt++;
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>@(r.EventTitle ?? $"(Sự kiện #{r.PostID})")</td>
+                                    <td>@r.StudentCode</td>
+                                    <td>@r.FullName</td>
+                                    <td>@r.Email</td>
+                                    <td>@r.CheckInDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        <form method="post" asp-area="Admin" asp-controller="AttendanceManager"
+                                              asp-action="UndoCheckIn" class="d-inline"
+                                              onsubmit="return confirm('Hủy điểm danh của @r.FullName?');">
+                                            <input type="hidden" name="id" value="@r.RegistrationID" />
+                                            <input type="hidden" name="postId" value="@Model.PostId" />
+                                            <input type="hidden" name="keyword" value="@Model.Keyword" />
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary">Hủy điểm
+                                                danh</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>

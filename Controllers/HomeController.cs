@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using schoolEvents.Models;
+using schoolEvents.Utilities;
 
 namespace schoolEvents.Controllers;
 
@@ -24,6 +25,14 @@ public class HomeController : Controller
         if (id == null) return NotFound();
         var post = _context.viewPostMenus.FirstOrDefault(m => (m.PostID == id) && (m.IsActive == true));
         if (post == null) return NotFound();
+        ViewBag.RegStatus = null;
+        if (Functions.IsLogin())
+        {
+            ViewBag.RegStatus = _context.EventRegistrations
+                .Where(r => r.PostID == id && r.UserID == Functions._UserID)
+                .Select(r => r.Status)
+                .FirstOrDefault();
+        }
         return View(post);
     }
 

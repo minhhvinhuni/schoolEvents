@@ -17,6 +17,7 @@ namespace schoolEvents.Models
         public DbSet<viewPostMenu> viewPostMenus { get; set; }
         public DbSet<AdminUser> AdminUsers { get; set; }
         public DbSet<tblNotification> tblNotifications { get; set; }
+        public DbSet<EventRegistration> EventRegistrations { get; set; }
 
     }
 }
